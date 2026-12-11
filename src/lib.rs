@@ -15,7 +15,7 @@ mod tests {
     use std::time::Instant;
     use crate::query::QuatQueryEngine;
     use crate::stream::QuatStreamEncoder;
-    use crate::logic::{QuatLogicState, QuatLogicState::{False, True, Unknown, Error}};
+    use crate::logic::{QuatLogicState, QuatLogicState::{False, True}};
     use crate::compression::ScalarCompressor;
     use crate::safety::{RobustnessValidator, verify_thread_safety_contracts};
     use crate::quat::QuatBuffer;

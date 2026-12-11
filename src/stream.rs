@@ -1,4 +1,5 @@
 use crate::quat::Quat;
+use crate::quat::QuatBuffer;
 
 pub struct QuatStreamEncoder {
     buffer: Vec<u8>,
@@ -8,6 +9,7 @@ pub struct QuatStreamEncoder {
 }
 
 impl QuatStreamEncoder {
+
     pub fn new() -> Self {
         Self {
             buffer: Vec::new(),
@@ -38,4 +40,15 @@ impl QuatStreamEncoder {
         }
         (self.buffer, self.total_quats)
     }
+
+    /// Finalizes the stream and converts it directly into a versioned `QuatBuffer`.
+    pub fn into_buffer(self) -> QuatBuffer {
+        let (data, total_quats) = self.finalize();
+        QuatBuffer {
+            version: 1,
+            data,
+            total_quats,
+        }
+    }
+
 }

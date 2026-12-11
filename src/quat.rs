@@ -135,3 +135,12 @@ impl QuatBuffer {
     }
 
 }
+
+impl TryFrom<u8> for Quat {
+    type Error = ();
+
+    #[inline]
+    fn try_from(value: u8) -> Result<Self, Self::Error> {
+        Self::from_u8(value).ok_or(())
+    }
+}

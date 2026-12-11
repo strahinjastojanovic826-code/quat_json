@@ -1,6 +1,7 @@
 use crate::quat::{pack_quats, QuatBuffer};
 use crate::ast::{traverse_json_value, QuatTokenType};
 use serde_json::Value;
+use crate::safety::RobustnessValidator;
 
 #[derive(Debug)]
 pub enum AdvancedCodecError {
@@ -55,4 +56,19 @@ pub fn decode_quats(data: &[u8], total_quats: usize) -> Result<Vec<QuatTokenType
     }
 
     Ok(tokens)
+}
+
+/// Validates a `QuatBuffer`, unpacks its quaternary tokens, and verifies structural integrity.
+/// Returns decoded `QuatTokenType` items alongside the maximum nesting depth.
+pub fn decode_buffer(buffer: &QuatBuffer) -> Result<(Vec<QuatTokenType>, usize), AdvancedCodecError> {
+    RobustnessValidator::validate_buffer_integrity(buffer)?;
+
+    if buffer.version != 1 {
+        return Err(AdvancedCodecError::InvalidBufferData);
+    }
+
+    let tokens = decode_quats(&buffer.data, buffer.total_quats)?;
+    let max_depth = RobustnessValidator::validate_decoded_structure(buffer, &tokens)?;
+
+    Ok((tokens, max_depth))
 }

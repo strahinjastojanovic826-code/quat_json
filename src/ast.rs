@@ -94,3 +94,19 @@ pub fn validate_quat_structure(tokens: &[QuatTokenType]) -> Result<usize, Struct
 
     Ok(max_depth)
 }
+
+impl From<QuatTokenType> for Quat {
+    #[inline]
+    fn from(token: QuatTokenType) -> Self {
+        token.to_quat()
+    }
+}
+
+impl TryFrom<Quat> for QuatTokenType {
+    type Error = ();
+
+    #[inline]
+    fn try_from(q: Quat) -> Result<Self, Self::Error> {
+        Ok(Self::from_quat(q))
+    }
+}

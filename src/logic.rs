@@ -42,18 +42,20 @@ impl QuatLogicState {
         }
     }
 
-    /// Quaternary AND (conservative minimum logic)
+    /// Quaternary AND (error-propagating Kleene/4-valued minimum logic)
     pub fn quat_and(a: Self, b: Self) -> Self {
         match (a, b) {
+            (Self::Error, _) | (_, Self::Error) => Self::Error,
             (Self::False, _) | (_, Self::False) => Self::False,
             (Self::True, Self::True) => Self::True,
             _ => Self::Unknown,
         }
     }
 
-    /// Quaternary OR (conservative maximum logic)
+    /// Quaternary OR (error-propagating Kleene/4-valued maximum logic)
     pub fn quat_or(a: Self, b: Self) -> Self {
         match (a, b) {
+            (Self::Error, _) | (_, Self::Error) => Self::Error,
             (Self::True, _) | (_, Self::True) => Self::True,
             (Self::False, Self::False) => Self::False,
             _ => Self::Unknown,
